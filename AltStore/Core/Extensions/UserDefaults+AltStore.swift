@@ -66,6 +66,19 @@ public extension UserDefaults
         get { self.string(forKey: #function) }
         set { self.set(newValue, forKey: #function) }
     }
+    /// The client the current anisette identity signed in as. Custom values above still win.
+    @objc var signInAnisetteClientInfo: String? {
+        get { self.string(forKey: #function) }
+        set { self.set(newValue, forKey: #function) }
+    }
+    @objc var signInAnisetteServer: String? {
+        get { self.string(forKey: #function) }
+        set { self.set(newValue, forKey: #function) }
+    }
+    @objc var signInAnisetteUserAgent: String? {
+        get { self.string(forKey: #function) }
+        set { self.set(newValue, forKey: #function) }
+    }
     @objc var customAnisetteDeviceID: String? {
         get { self.string(forKey: #function) }
         set { self.set(newValue, forKey: #function) }

@@ -62,9 +62,6 @@ final class SignInOperation: BaseStandaloneOperation<StandaloneOperationContext,
         """)
     }
 
-    private func getAnisetteData() async throws -> ALTAnisetteData {
-        try await AnisetteProvider.fetch(handler: self.anisetteServerHandler)
-    }
     
     // Main Pipeline Execution
     override func execute(parentProgress: Progress?) async throws -> SignInResult {
@@ -137,6 +134,7 @@ final class SignInOperation: BaseStandaloneOperation<StandaloneOperationContext,
                 return (account, session)
             } catch {
                 self.debugLog("[SignInOperation] authenticationLoop: Attempt failed with error: \(error)")
+                if await handler.isSignInCancelled() { throw OperationError.cancelled }
                 await handler.handleSignInResult(.failure(error))
             }
         }
@@ -144,33 +142,9 @@ final class SignInOperation: BaseStandaloneOperation<StandaloneOperationContext,
     
     private func signIn(appleID: String, password: String) async throws -> (ALTAccount, ALTAppleAPISession) {
         self.appleIDEmailAddress = appleID
-        
-        let anisetteData = try await self.getAnisetteData()
-        let handler = self.signInHandler
-        
-        let xcodeVersion = await AnisetteConfigManager.shared.resolvedXcodeVersion()
-
-        let (account, session) = try await AuthManager.shared.signIn(
-            appleID: appleID,
-            password: password,
-            anisetteData: anisetteData,
-            xcodeVersion: xcodeVersion,
-            accountRepairHandler: { url, message in
-                await handler.accountRepair(url: url, message: message)
-            },
-            verificationHandler: { request in
-                try await handler.verificationCode(for: request)
-            }
-        )
-        
-        AuthManager.shared.adsid = session.dsid
-        AuthManager.shared.xcodeToken = session.authToken
-        AuthManager.shared.currentAppleID = appleID
-        AuthManager.shared.password = password
-        
-        return (account, session)
+        return try await AccountSignIn(handler: self.signInHandler, isCancelled: { self.isCancelled })
+            .run(appleID: appleID, password: password)
     }
-
 
     private func provision(team: ALTTeam,
                            session: ALTAppleAPISession,
@@ -344,5 +318,89 @@ private extension SignInOperation {
         
         self.debugLog("[SignInOperation] fetchTeam completed successfully ('\(selectedTeam.name)').")
         return selectedTeam
+    }
+}
+
+/// The part of signing in that talks to Apple. A refresh uses it too when its anisette identity is lost.
+struct AccountSignIn {
+    let handler: SignInHandler
+    let isCancelled: () -> Bool
+
+    func run(appleID: String, password: String) async throws -> (ALTAccount, ALTAppleAPISession) {
+        let (account, session) = try await self.signInWithFailover(appleID: appleID, password: password)
+
+        AuthManager.shared.adsid = session.dsid
+        AuthManager.shared.xcodeToken = session.authToken
+        AuthManager.shared.currentAppleID = appleID
+        AuthManager.shared.password = password
+
+        return (account, session)
+    }
+
+    /// Apple refuses many anisette identities before it looks at the account, so one refusal is not the end.
+    /// Tries other identities, clients and servers. Needs proper testing on a device.
+    private func signInWithFailover(appleID: String, password: String) async throws -> (ALTAccount, ALTAppleAPISession) {
+        let config = AnisetteConfigManager.shared
+        let servers = await AnisetteProvider.signInServers()
+        let customClient = await config.customClient()
+
+        var saved: (server: URL, client: SignInClient)?
+        if config.anisetteAdiBlob != nil, let client = config.signInClient,
+           let server = AnisetteProvider.signInServer ?? URL(string: UserDefaults.standard.menuAnisetteURL) {
+            saved = (server, client)
+        }
+
+        do {
+            return try await SignInFailover.run(
+                servers: servers,
+                saved: saved,
+                clients: { advertised in
+                    customClient.map { [$0] } ?? SignInFailover.defaultClients(advertised)
+                }
+            ) { attempt in
+                try await self.checkSignInCancelled()
+                await self.handler.showSignInAttempt(attempt.number)
+
+                let (anisetteData, identity) = try await AnisetteProvider.fetchForSignIn(attempt)
+                let result = try await self.authenticate(appleID: appleID, password: password, anisetteData: anisetteData)
+                AnisetteProvider.save(identity, from: attempt)
+                return result
+            }
+        } catch {
+            guard UserDefaults.standard.useOnDeviceAnisette, SignInFailure.classify(error) != .stop else { throw error }
+            try await self.checkSignInCancelled()
+
+            debugLog("[AccountSignIn] No server signed in. Trying On-Device Anisette once...")
+            do {
+                let anisetteData = try await OnDeviceAnisetteManager.shared.fetchAnisetteData()
+                return try await self.authenticate(appleID: appleID, password: password, anisetteData: anisetteData)
+            } catch let onDeviceError {
+                debugLog("[AccountSignIn] On-Device Anisette failed: \(onDeviceError)")
+                throw SignInFailure.classify(onDeviceError) == .stop ? onDeviceError : error
+            }
+        }
+    }
+
+    private func checkSignInCancelled() async throws {
+        let cancelled = await self.handler.isSignInCancelled()
+        if self.isCancelled() || cancelled { throw CancellationError() }
+    }
+
+    private func authenticate(appleID: String, password: String, anisetteData: ALTAnisetteData) async throws -> (ALTAccount, ALTAppleAPISession) {
+        let handler = self.handler
+        let xcodeVersion = await AnisetteConfigManager.shared.resolvedXcodeVersion()
+
+        return try await AuthManager.shared.signIn(
+            appleID: appleID,
+            password: password,
+            anisetteData: anisetteData,
+            xcodeVersion: xcodeVersion,
+            accountRepairHandler: { url, message in
+                await handler.accountRepair(url: url, message: message)
+            },
+            verificationHandler: { request in
+                try await handler.verificationCode(for: request)
+            }
+        )
     }
 }
