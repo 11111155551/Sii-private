@@ -1,0 +1,46 @@
+name: Fixed SideStore Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [fixed-login]
+
+concurrency:
+  group: fixed-engine
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Install ldid
+        run: brew install ldid
+
+      - name: Setup Xcode
+        uses: maxim-lobanov/setup-xcode@v1.6.0
+        with:
+          xcode-version: "26.4"
+
+      - name: Build engine IPA
+        run: make build fakesign ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SideStore-fixed.ipa
+          path: SideStore.ipa
+
+      - name: Publish engine release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: fixed-login
+          name: Fixed SideStore engine
+          files: SideStore.ipa
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
