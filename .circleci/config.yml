@@ -1,0 +1,35 @@
+version: 2.1
+
+# CircleCI 备用通道：修复版 SideStore 引擎（二合一壳的内核）。
+# 产物 SideStore.ipa，供宿主 LuckyContaiAnh-private 二合一打包时拉取。
+
+workflows:
+  build-engine:
+    jobs:
+      - engine
+
+jobs:
+  engine:
+    macos:
+      xcode: 27.1.0
+      resource_class: m4pro.medium
+    steps:
+      - checkout
+
+      - run:
+          name: Init submodules
+          command: |
+            git submodule update --init --recursive
+
+      - run:
+          name: Install ldid
+          command: |
+            brew install ldid
+
+      - run:
+          name: Build engine IPA
+          command: |
+            make build fakesign ipa
+
+      - store_artifacts:
+          path: SideStore.ipa
