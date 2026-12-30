@@ -244,15 +244,15 @@ final class InjectBatchProfilesOperation: BaseStandaloneOperation<StandaloneOper
 
         let description: String
         if detail.isEmpty {
-            description = "Không thể kết nối với thiết bị qua LocalDevVPN."
+            description = "无法通过 LocalDevVPN 连接设备。"
         } else {
-            description = "Không thể kết nối với thiết bị qua LocalDevVPN (\(detail))."
+            description = "无法通过 LocalDevVPN 连接设备（\(detail)）。"
         }
 
         let userInfo: [String: Any] = [
             NSLocalizedFailureErrorKey: "Failed to Refresh Apps",
             NSLocalizedDescriptionKey: description,
-            NSLocalizedRecoverySuggestionErrorKey: "Hãy đảm bảo LocalDevVPN (hoặc StosVPN) đã bật kết nối và tệp ghép đôi (Pairing file) vẫn còn hợp lệ."
+            NSLocalizedRecoverySuggestionErrorKey: "请确认 LocalDevVPN（或 StosVPN）已开启连接，且配对文件（Pairing file）仍有效。"
         ]
         return NSError(domain: domain, code: code, userInfo: userInfo)
     }
@@ -270,16 +270,16 @@ final class InjectBatchProfilesOperation: BaseStandaloneOperation<StandaloneOper
 
         let description: String
         if rawDetail.isEmpty {
-            description = "Không thể tiêm chứng chỉ gia hạn cho ứng dụng \"\(displayName)\"."
+            description = "无法为应用 \"\(displayName)\" 注入续期证书。"
         } else {
-            description = "Không thể tiêm chứng chỉ gia hạn cho \"\(displayName)\": \(rawDetail)"
+            description = "无法为 \"\(displayName)\" 注入续期证书：\(rawDetail)"
         }
 
         var userInfo: [String: Any] = [
             Self.failingBundleIDErrorKey: bundleID,
             NSLocalizedFailureErrorKey: "Failed to Refresh \(displayName)",
             NSLocalizedDescriptionKey: description,
-            NSLocalizedRecoverySuggestionErrorKey: "Hãy kiểm tra kết nối LocalDevVPN và đảm bảo tệp ghép đôi (Pairing file) chưa hết hạn."
+            NSLocalizedRecoverySuggestionErrorKey: "请检查 LocalDevVPN 连接，并确认配对文件（Pairing file）尚未过期。"
         ]
         if let appName, !appName.isEmpty {
             userInfo[Self.failingAppNameErrorKey] = appName

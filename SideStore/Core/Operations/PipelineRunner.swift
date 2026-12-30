@@ -268,7 +268,7 @@ final class PipelineRunner: Sendable
         debugLog("[PipelineRunner] Configured fast pipeline for \(operationsCount) operation(s): isCellularRefreshGroup = \(isCellularRefreshGroup)")
 
         for operation in sortedOperations {
-            // Nếu người dùng đã nhấn "Tắt Thông Báo" ở ứng dụng trước đó trong cùng group -> dừng ngay lập tức, không chạy tiếp ứng dụng sau
+            // Nếu người dùng đã nhấn "关闭通知" ở ứng dụng trước đó trong cùng group -> dừng ngay lập tức, không chạy tiếp ứng dụng sau
             if PipelineExecutor.hasPresentedAlert(for: group) || Task.isCancelled {
                 progress.set(nil, for: operation)
                 group.set(.failure(OperationError.cancelled), forAppWithBundleIdentifier: operation.bundleIdentifier)
@@ -307,7 +307,7 @@ final class PipelineRunner: Sendable
                         for: group,
                         phase: .systemPush,
                         stepName: "injectBatchProfiles",
-                        appName: "Làm mới (\(orderedBatches.count) ứng dụng)",
+                        appName: "刷新（\(orderedBatches.count) 个应用）",
                         error: error
                     )
                     group.error = OperationError.cancelled
@@ -387,7 +387,7 @@ final class PipelineRunner: Sendable
             progress.set(nil, for: operation)
             
             let elapsed = CFAbsoluteTimeGetCurrent() - group.operationStartTime
-            // Nhận diện đầy đủ cả OperationError.cancelled khi người dùng đã nhấn "Tắt Thông Báo"
+            // Nhận diện đầy đủ cả OperationError.cancelled khi người dùng đã nhấn "关闭通知"
             let isCancelled = PipelineExecutor.isCancellationError(error) || PipelineExecutor.hasPresentedAlert(for: group)
             let status = isCancelled ? "CANCELLED" : "FAILED"
             if isCancelled {

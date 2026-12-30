@@ -25,7 +25,7 @@ struct Countdown: View
         
         // Nếu đã quá hạn
         if endDate <= self.currentDate {
-            return "0d 0h" // Bạn có thể đổi thành "0n 0g" hoặc "Hết hạn"
+            return "0d 0h" // Bạn có thể đổi thành "0n 0g" hoặc "已到期"
         }
         
         let remaining = endDate.remainingDaysAndHours(since: self.currentDate)

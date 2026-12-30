@@ -631,7 +631,7 @@ private struct OverviewIPhone14VerticalVideoFrameView: SwiftUI.View {
                     HStack(spacing: 6) {
                         SwiftUI.Image(systemName: "hand.tap.fill")
                             .font(.system(size: 13, weight: .bold))
-                        SwiftUI.Text("Chạm để phát video hướng dẫn")
+                        SwiftUI.Text("点按播放教程视频")
                             .font(.system(size: 13.5, weight: .bold))
                     }
                     .foregroundColor(.white)
@@ -1124,7 +1124,7 @@ private struct GuideArticle: Hashable {
                 }
             }
         }
-        return "• Nhấn để xem chi tiết hướng dẫn đầy đủ và hình ảnh minh họa..."
+        return "• 点按查看完整指南详情与插图…"
     }
 }
 
@@ -1581,7 +1581,7 @@ private final class GuidesHeroHeaderView: UIView {
 
         let titleLabel = UILabel()
         titleLabel.translatesAutoresizingMaskIntoConstraints = false
-        titleLabel.text = "Tin tức & Sửa lỗi"
+        titleLabel.text = "新闻与修复"
         if let roundedDesc = UIFont.systemFont(ofSize: 23, weight: .heavy).fontDescriptor.withDesign(.rounded) {
             titleLabel.font = UIFont(descriptor: roundedDesc, size: 23)
         } else {
@@ -1599,7 +1599,7 @@ private final class GuidesHeroHeaderView: UIView {
 
         let subLabel = UILabel()
         subLabel.translatesAutoresizingMaskIntoConstraints = false
-        subLabel.text = "Cẩm nang khắc phục sự cố do cộng đồng mạng chia sẻ"
+        subLabel.text = "社区分享的故障排除手册"
         subLabel.font = UIFont.systemFont(ofSize: 13.5, weight: .semibold)
         subLabel.textColor = SourcesCSSTheme.white.withAlphaComponent(0.96)
         subLabel.textAlignment = .center
@@ -1634,7 +1634,7 @@ private final class GuidesHeroHeaderView: UIView {
         underlineView.translatesAutoresizingMaskIntoConstraints = false
 
         countBadgeButton.translatesAutoresizingMaskIntoConstraints = false
-        countBadgeButton.setTitle("  Mới nhất ▲  ", for: .normal)
+        countBadgeButton.setTitle("  最新 ▲  ", for: .normal)
         countBadgeButton.setTitleColor(SourcesCSSTheme.white, for: .normal)
         countBadgeButton.titleLabel?.font = UIFont.systemFont(ofSize: 11.5, weight: .heavy)
         countBadgeButton.layer.cornerRadius = 11
@@ -1705,7 +1705,7 @@ private final class GuidesHeroHeaderView: UIView {
 
     func updateCount(_ count: Int) {
         if count > 0 {
-            countBadgeButton.setTitle("  \(count) bài viết  ", for: .normal)
+            countBadgeButton.setTitle("  \(count) 篇文章  ", for: .normal)
             countBadgeButton.isHidden = false
             setNeedsLayout()
             layoutIfNeeded()
@@ -1943,14 +1943,14 @@ private final class GuideTopicRowCell: UITableViewCell {
         subtitleLabel.text = article.previewSubtitle
 
         if isTopPriority {
-            priorityTagLabel.text = "★ Mới"
+            priorityTagLabel.text = "★ 新"
             priorityTagLabel.isHidden = false
         } else {
             priorityTagLabel.isHidden = true
         }
 
         let steps = article.stepCount
-        stepsTagLabel.text = steps > 0 ? "\(steps) bước" : "Chi tiết"
+        stepsTagLabel.text = steps > 0 ? "\(steps) 步" : "详情"
 
         // Gộp ảnh + đính kèm thành con số gọn gàng theo Cách 1: [🖼 1  🎬 2  ⬇️ 1]
         let imgs = article.imageCount + article.attachmentCount
@@ -2058,14 +2058,14 @@ private final class GuideStyledImageView: UIView {
         shimmerActivity.hidesWhenStopped = true
 
         errorLabel.translatesAutoresizingMaskIntoConstraints = false
-        errorLabel.text = "Không thể tải hình ảnh minh họa"
+        errorLabel.text = "无法加载插图"
         errorLabel.font = UIFont.systemFont(ofSize: 13.5, weight: .semibold)
         errorLabel.textColor = SourcesCSSTheme.pureBlack
         errorLabel.textAlignment = .center
         errorLabel.isHidden = true
 
         retryButton.translatesAutoresizingMaskIntoConstraints = false
-        retryButton.setTitle("  Thử tải lại ảnh  ", for: .normal)
+        retryButton.setTitle("  重试加载图片  ", for: .normal)
         retryButton.setTitleColor(SourcesCSSTheme.white, for: .normal)
         retryButton.titleLabel?.font = UIFont.systemFont(ofSize: 12.5, weight: .bold)
         retryButton.backgroundColor = SourcesCSSTheme.blue
@@ -2263,7 +2263,7 @@ private final class ProminentGradientDownloadButton: UIControl {
         spinner.color = .white
         spinner.hidesWhenStopped = true
 
-        titleLabel.text = "Nhấn Vào Đây Để Tải Về"
+        titleLabel.text = "点此下载"
         if let roundedDesc = UIFont.systemFont(ofSize: 17, weight: .heavy).fontDescriptor.withDesign(.rounded) {
             titleLabel.font = UIFont(descriptor: roundedDesc, size: 17)
         } else {
@@ -2306,7 +2306,7 @@ private final class ProminentGradientDownloadButton: UIControl {
         if isLoading {
             iconImageView.isHidden = true
             spinner.startAnimating()
-            titleLabel.text = "Đang Tải Về"
+            titleLabel.text = "正在下载"
             gradientLayer.colors = [
                 SourcesCSSTheme.purple.cgColor,
                 SourcesCSSTheme.blue.cgColor
@@ -2314,7 +2314,7 @@ private final class ProminentGradientDownloadButton: UIControl {
         } else {
             spinner.stopAnimating()
             iconImageView.isHidden = false
-            titleLabel.text = "Nhấn Vào Đây Để Tải Về"
+            titleLabel.text = "点此下载"
             gradientLayer.colors = [
                 SourcesCSSTheme.blue.cgColor,
                 SourcesCSSTheme.purple.cgColor
@@ -2447,7 +2447,7 @@ private final class GuideDownloadActionCardView: UIView {
     }
 
     private func makeNoticeAttributedText() -> NSAttributedString {
-        let mainText = "Chờ tải xong bạn chọn Lưu Vào Tệp để lưu file"
+        let mainText = "等待下载完成后，选择“存储到文件”保存"
         let paragraph = NSMutableParagraphStyle()
         paragraph.lineSpacing = 3.5
 
@@ -2461,7 +2461,7 @@ private final class GuideDownloadActionCardView: UIView {
         )
 
         let nsMain = mainText as NSString
-        let highlightRange = nsMain.range(of: "Lưu Vào Tệp", options: .caseInsensitive)
+        let highlightRange = nsMain.range(of: "存储到文件", options: .caseInsensitive)
         if highlightRange.location != NSNotFound {
             result.addAttributes([
                 .foregroundColor: SourcesCSSTheme.blue,
@@ -2813,7 +2813,7 @@ private final class GuideArticleDetailViewController: UIViewController {
 
         let badgePill = UILabel()
         badgePill.translatesAutoresizingMaskIntoConstraints = false
-        badgePill.text = "  ✦ CHỦ ĐỀ #\(article.orderNumber)  "
+        badgePill.text = "  ✦ 主题 #\(article.orderNumber)  "
         badgePill.font = UIFont.systemFont(ofSize: 11.5, weight: .heavy)
         badgePill.textColor = SourcesCSSTheme.heroBlue
         badgePill.backgroundColor = SourcesCSSTheme.heroPillBg
@@ -2838,7 +2838,7 @@ private final class GuideArticleDetailViewController: UIViewController {
 
         let subLabel = UILabel()
         subLabel.translatesAutoresizingMaskIntoConstraints = false
-        subLabel.text = "Mọi cách khắc phục không đảm bảo thành công 100%, bạn cần kiên nhẫn và thực hiện lại nhiều lần."
+        subLabel.text = "任何方法都无法保证 100% 成功，请耐心多次尝试。"
         subLabel.font = UIFont.systemFont(ofSize: 13, weight: .semibold)
         subLabel.textColor = SourcesCSSTheme.white.withAlphaComponent(0.95)
         subLabel.textAlignment = .center
@@ -2898,7 +2898,7 @@ private final class GuideArticleDetailViewController: UIViewController {
 
         let primaryLabel = UILabel()
         primaryLabel.translatesAutoresizingMaskIntoConstraints = false
-        primaryLabel.text = "HƯỚNG DẪN & KHẮC PHỤC SỰ CỐ"
+        primaryLabel.text = "指南与故障排除"
         primaryLabel.textColor = SourcesCSSTheme.blue
         if let roundedDesc = UIFont.systemFont(ofSize: 15, weight: .heavy).fontDescriptor.withDesign(.rounded) {
             primaryLabel.font = UIFont(descriptor: roundedDesc, size: 15)
@@ -2937,7 +2937,7 @@ private final class GuideArticleDetailViewController: UIViewController {
 
     private func buildArticleContent() {
         if article.blocks.isEmpty {
-            let emptyCard = makeTextCardView(for: "Nội dung hướng dẫn đang được cập nhật.")
+            let emptyCard = makeTextCardView(for: "指南内容正在更新。")
             contentStackView.addArrangedSubview(emptyCard)
             return
         }
@@ -3091,7 +3091,7 @@ private final class GuideArticleDetailViewController: UIViewController {
 
         let config = UIImage.SymbolConfiguration(pointSize: 14, weight: .bold)
         btn.setImage(UIImage(systemName: "chevron.left", withConfiguration: config), for: .normal)
-        btn.setTitle("  Quay lại  ", for: .normal)
+        btn.setTitle("  返回  ", for: .normal)
         btn.titleLabel?.font = UIFont.systemFont(ofSize: 14, weight: .bold)
         btn.tintColor = SourcesCSSTheme.blue
         btn.setTitleColor(SourcesCSSTheme.blue, for: .normal)
@@ -3288,7 +3288,7 @@ private extension SourcesViewController {
 
         let infoLabel = UILabel()
         infoLabel.translatesAutoresizingMaskIntoConstraints = false
-        infoLabel.text = "Dữ liệu hướng dẫn được đồng bộ trực tiếp từ hệ thống máy chủ\nKéo xuống để cập nhật các hướng dẫn mới nhất"
+        infoLabel.text = "指南数据直接从服务器同步\n下拉即可更新到最新指南"
         infoLabel.font = UIFont.systemFont(ofSize: 12.5, weight: .semibold)
         infoLabel.textColor = SourcesCSSTheme.subText
         infoLabel.numberOfLines = 2
@@ -3326,7 +3326,7 @@ private extension SourcesViewController {
         stateSubtitleLabel.numberOfLines = 0
 
         stateRetryButton.translatesAutoresizingMaskIntoConstraints = false
-        stateRetryButton.setTitle("  Tải Lại Hướng Dẫn  ", for: .normal)
+        stateRetryButton.setTitle("  重新加载指南  ", for: .normal)
         stateRetryButton.setTitleColor(SourcesCSSTheme.white, for: .normal)
         stateRetryButton.titleLabel?.font = UIFont.systemFont(ofSize: 14, weight: .bold)
         stateRetryButton.backgroundColor = SourcesCSSTheme.blue
@@ -3393,8 +3393,8 @@ private extension SourcesViewController {
         if showLoadingCard && articles.isEmpty {
             stateCardView.isHidden = false
             stateActivityIndicator.startAnimating()
-            stateTitleLabel.text = "Đang tải danh sách hướng dẫn..."
-            stateSubtitleLabel.text = "Vui lòng chờ trong giây lát khi hệ thống đồng bộ nội dung mới nhất."
+            stateTitleLabel.text = "正在加载指南列表…"
+            stateSubtitleLabel.text = "正在同步最新内容，请稍候。"
             stateRetryButton.isHidden = true
         }
 
@@ -3411,7 +3411,7 @@ private extension SourcesViewController {
 
             guard let rawURL = GuideParser.convertToRawGitHubURL(GuideParser.githubGuideURL) else {
                 if self.articles.isEmpty {
-                    self.showErrorState(message: "Đường dẫn cấu hình hướng dẫn không hợp lệ.")
+                    self.showErrorState(message: "指南配置路径无效。")
                 }
                 return
             }
@@ -3444,11 +3444,11 @@ private extension SourcesViewController {
                     self.stateActivityIndicator.stopAnimating()
                     self.prefetchAllArticleVideoThumbnails(parsedArticles)
                 } else if self.articles.isEmpty {
-                    self.showErrorState(message: "Hiện chưa có bài viết hướng dẫn nào trong tệp cấu hình.")
+                    self.showErrorState(message: "配置文件中暂无指南文章。")
                 }
             } catch {
                 if self.articles.isEmpty {
-                    self.showErrorState(message: "Không thể kết nối tới máy chủ GitHub. Vui lòng kiểm tra kết nối mạng và thử lại.")
+                    self.showErrorState(message: "无法连接 GitHub 服务器。请检查网络后重试。")
                 }
             }
         }
@@ -3457,7 +3457,7 @@ private extension SourcesViewController {
     func showErrorState(message: String) {
         stateCardView.isHidden = false
         stateActivityIndicator.stopAnimating()
-        stateTitleLabel.text = "Chưa tải được dữ liệu"
+        stateTitleLabel.text = "数据加载失败"
         stateSubtitleLabel.text = message
         stateRetryButton.isHidden = false
     }

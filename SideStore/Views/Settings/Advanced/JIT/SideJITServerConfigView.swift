@@ -139,11 +139,11 @@ enum SideJITConnectionStatus: Equatable {
     
     var title: String {
         switch self {
-        case .disabled: return "Đã tắt"
-        case .ready(let latency, _): return "Sẵn sàng (\(latency) ms)"
-        case .discovering: return "Đang dò tìm Bonjour…"
-        case .checking: return "Đang kiểm tra kết nối…"
-        case .disconnected: return "Không thể kết nối"
+        case .disabled: return "已关闭"
+        case .ready(let latency, _): return "就绪（\(latency) ms）"
+        case .discovering: return "正在探测 Bonjour…"
+        case .checking: return "正在检查连接…"
+        case .disconnected: return "无法连接"
         }
     }
 }
@@ -264,7 +264,7 @@ struct SideJITServerConfigView: View {
                         .multilineTextAlignment(.center)
                 }
                 
-                Text("Kích hoạt biên dịch JIT tốc độ cao cho ứng dụng trên iOS 17+")
+                Text("为 iOS 17+ 应用激活高速 JIT 编译")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundColor(SideJITCSSTheme.white.opacity(0.96))
                     .multilineTextAlignment(.center)
@@ -315,10 +315,10 @@ struct SideJITServerConfigView: View {
                         }
                         
                         VStack(alignment: .leading, spacing: 2.5) {
-                            Text("Bật máy chủ SideJITServer")
+                            Text("开启 SideJITServer 服务器")
                                 .font(.system(size: 15.5, weight: .bold))
                                 .foregroundColor(SideJITCSSTheme.pureBlack)
-                            Text("Bắt buộc để kích hoạt JIT trên iOS 17 trở lên")
+                            Text("iOS 17 及以上激活 JIT 所必需")
                                 .font(.system(size: 12.2, weight: .medium))
                                 .foregroundColor(SideJITCSSTheme.subText)
                         }
@@ -347,7 +347,7 @@ struct SideJITServerConfigView: View {
             cssCard {
                 VStack(spacing: 0) {
                     HStack {
-                        Text("Trạng thái")
+                        Text("状态")
                             .font(.system(size: 15.5, weight: .bold))
                             .foregroundColor(SideJITCSSTheme.pureBlack)
                         Spacer()
@@ -371,12 +371,12 @@ struct SideJITServerConfigView: View {
                     cssDivider
                     
                     HStack {
-                        Text("Địa chỉ phân giải")
+                        Text("解析地址")
                             .font(.system(size: 15.5, weight: .bold))
                             .foregroundColor(SideJITCSSTheme.pureBlack)
                             .layoutPriority(1)
                         Spacer()
-                        Text(!isServerEnabled ? "Đã tắt" : (resolvedAddress.isEmpty ? "Đang phân giải…" : resolvedAddress))
+                        Text(!isServerEnabled ? "已关闭" : (resolvedAddress.isEmpty ? "正在解析…" : resolvedAddress))
                             .font(.system(size: 13, weight: .bold, design: .monospaced))
                             .foregroundColor((!isServerEnabled || resolvedAddress.isEmpty) ? SideJITCSSTheme.pureBlack : SideJITCSSTheme.blue)
                             .lineLimit(1)
@@ -393,7 +393,7 @@ struct SideJITServerConfigView: View {
                                 showCopied()
                                 #endif
                             } label: {
-                                Label("Sao chép địa chỉ", systemImage: "doc.on.doc")
+                                Label("复制地址", systemImage: "doc.on.doc")
                             }
                         }
                     }
@@ -401,11 +401,11 @@ struct SideJITServerConfigView: View {
                     cssDivider
                     
                     HStack {
-                        Text("Chế độ phân giải")
+                        Text("解析模式")
                             .font(.system(size: 15.5, weight: .bold))
                             .foregroundColor(SideJITCSSTheme.pureBlack)
                         Spacer()
-                        Text(customAddress.isEmpty ? "Tự động (Bonjour mDNS)" : "Thủ công (Tùy chỉnh)")
+                        Text(customAddress.isEmpty ? "自动（Bonjour mDNS）" : "手动（自定义）")
                             .font(.system(size: 13.5, weight: .bold))
                             .foregroundColor(SideJITCSSTheme.purple)
                             .padding(.horizontal, 9)
@@ -422,7 +422,7 @@ struct SideJITServerConfigView: View {
     
     private var configurationSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            cssSectionHeader("ĐỊA CHỈ MÁY CHỦ", icon: "globe")
+            cssSectionHeader("服务器地址", icon: "globe")
             
             cssCard {
                 HStack(spacing: 10) {
@@ -468,13 +468,13 @@ struct SideJITServerConfigView: View {
                 .padding(.vertical, 12)
             }
             
-            cssSectionFooter("Để trống ô này nếu bạn muốn tự động tìm kiếm máy chủ SideJITServer trong mạng nội bộ thông qua giao thức Bonjour.")
+            cssSectionFooter("若要通过 Bonjour 协议在局域网内自动查找 SideJITServer，可将此栏留空。")
         }
     }
     
     private var diagnosticActionsSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            cssSectionHeader("CHẨN ĐOÁN & CÔNG CỤ", icon: "wrench.and.screwdriver.fill")
+            cssSectionHeader("诊断与工具", icon: "wrench.and.screwdriver.fill")
             
             cssCard {
                 VStack(spacing: 0) {
@@ -483,7 +483,7 @@ struct SideJITServerConfigView: View {
                     } label: {
                         HStack(spacing: 12) {
                             diagnosticIcon("network", color: SideJITCSSTheme.blue)
-                            Text("Kiểm tra kết nối (Ping)")
+                            Text("检查连接（Ping）")
                                 .font(.system(size: 15.5, weight: .bold))
                                 .foregroundColor(SideJITCSSTheme.pureBlack)
                             Spacer()
@@ -510,7 +510,7 @@ struct SideJITServerConfigView: View {
                     } label: {
                         HStack(spacing: 12) {
                             diagnosticIcon("arrow.clockwise", color: SideJITCSSTheme.purple)
-                            Text("Làm mới bộ nhớ đệm thiết bị (/re/)")
+                            Text("刷新设备缓存（/re/）")
                                 .font(.system(size: 15.5, weight: .bold))
                                 .foregroundColor(SideJITCSSTheme.pureBlack)
                             Spacer()
@@ -537,7 +537,7 @@ struct SideJITServerConfigView: View {
                     } label: {
                         HStack(spacing: 12) {
                             diagnosticIcon("info.circle.fill", color: SideJITCSSTheme.green)
-                            Text("Kiểm tra thông tin phiên bản (/ver/)")
+                            Text("检查版本信息（/ver/）")
                                 .font(.system(size: 15.5, weight: .bold))
                                 .foregroundColor(SideJITCSSTheme.pureBlack)
                             Spacer()
@@ -626,7 +626,7 @@ struct SideJITServerConfigView: View {
                             HStack(spacing: 5) {
                                 Image(systemName: "doc.on.doc.fill")
                                     .font(.system(size: 11.5, weight: .bold))
-                                Text("Sao chép phản hồi")
+                                Text("复制响应")
                                     .font(.system(size: 12.5, weight: .bold))
                             }
                             .foregroundColor(SideJITCSSTheme.blue)
@@ -647,7 +647,7 @@ struct SideJITServerConfigView: View {
                     showCopied()
                     #endif
                 } label: {
-                    Label("Sao chép phản hồi", systemImage: "doc.on.doc")
+                    Label("复制响应", systemImage: "doc.on.doc")
                 }
             }
         }
@@ -655,7 +655,7 @@ struct SideJITServerConfigView: View {
     
     private var aboutSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            cssSectionHeader("THÔNG TIN GIỚI THIỆU", icon: "sparkles")
+            cssSectionHeader("介绍信息", icon: "sparkles")
             
             cssCard {
                 VStack(alignment: .leading, spacing: 8) {
@@ -668,17 +668,17 @@ struct SideJITServerConfigView: View {
                                 .font(.system(size: 13, weight: .bold))
                                 .foregroundColor(SideJITCSSTheme.purple)
                         }
-                        Text("Cơ chế hoạt động của SideJITServer")
+                        Text("SideJITServer 工作原理")
                             .font(.system(size: 14.5, weight: .bold))
                             .foregroundColor(SideJITCSSTheme.purple)
                     }
                     
-                    Text("SideJITServer giúp gắn dịch vụ debugserver của Apple từ máy tính vào các ứng dụng đang chạy trên iOS 17+ thông qua mạng Wi-Fi nội bộ hoặc cáp USB.")
+                    Text("SideJITServer 通过局域网 Wi-Fi 或 USB 数据线，把电脑上的 Apple debugserver 挂载到 iOS 17+ 正在运行的应用上。")
                         .font(.system(size: 13.5, weight: .medium))
                         .foregroundColor(SideJITCSSTheme.subText)
                         .fixedSize(horizontal: false, vertical: true)
                     
-                    Text("Khi SideStore yêu cầu bật JIT, SideJITServer sẽ gửi tín hiệu gỡ lỗi và kích hoạt thực thi Just-In-Time (JIT) ngay lập tức.")
+                    Text("当 SideStore 请求开启 JIT 时，SideJITServer 将发送调试信号，立即激活即时编译（JIT）执行。")
                         .font(.system(size: 13.5, weight: .medium))
                         .foregroundColor(SideJITCSSTheme.subText)
                         .fixedSize(horizontal: false, vertical: true)
@@ -756,7 +756,7 @@ struct SideJITServerConfigView: View {
             Image(systemName: "checkmark.circle.fill")
                 .font(.system(size: 15, weight: .bold))
                 .foregroundColor(SideJITCSSTheme.white)
-            Text("Đã sao chép vào bộ nhớ tạm!")
+            Text("已复制到剪贴板！")
                 .font(.system(size: 14, weight: .bold))
                 .foregroundColor(SideJITCSSTheme.white)
         }
@@ -809,7 +809,7 @@ struct SideJITServerConfigView: View {
         guard let url = URL(string: serverURL) else {
             debugLog("[SideJITConfig] performPing: invalid URL string '\(serverURL)'")
             await MainActor.run {
-                self.connectionStatus = .disconnected(reason: "URL không hợp lệ")
+                self.connectionStatus = .disconnected(reason: "URL 无效")
             }
             return
         }
@@ -823,7 +823,7 @@ struct SideJITServerConfigView: View {
             let (data, response) = try await URLSession.shared.data(for: request)
             let latency = Int(Date().timeIntervalSince(start) * 1000)
             let status = (response as? HTTPURLResponse)?.statusCode ?? 200
-            let payload = String(data: data, encoding: .utf8) ?? "<dữ liệu nhị phân>"
+            let payload = String(data: data, encoding: .utf8) ?? "<二进制数据>"
             debugLog("[SideJITConfig] performPing: success from \(url) (status=\(status), latency=\(latency)ms, bytes=\(data.count)):\n\(payload.prettyPrintedJSON)")
             
             await MainActor.run {
@@ -852,7 +852,7 @@ struct SideJITServerConfigView: View {
                     httpMethod: "GET",
                     statusCode: 0,
                     latencyMs: latency,
-                    rawPayload: "Lỗi: \(error.localizedDescription)"
+                    rawPayload: "错误：\(error.localizedDescription)"
                 )
             }
         }
@@ -917,7 +917,7 @@ struct SideJITServerConfigView: View {
                         httpMethod: "GET",
                         statusCode: 0,
                         latencyMs: latency,
-                        rawPayload: "Lỗi: \(error.localizedDescription)"
+                        rawPayload: "错误：\(error.localizedDescription)"
                     )
                     self.activeAction = nil
                 }
@@ -969,7 +969,7 @@ struct SideJITServerConfigView: View {
                         httpMethod: "GET",
                         statusCode: 0,
                         latencyMs: latency,
-                        rawPayload: "Lỗi: \(error.localizedDescription)"
+                        rawPayload: "错误：\(error.localizedDescription)"
                     )
                     self.activeAction = nil
                 }

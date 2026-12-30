@@ -268,7 +268,7 @@ final class UserCustomizationOperation: BasePipelineOperation<InstallAppOperatio
                 $0.fullBundleIdentifier.caseInsensitiveCompare(chosenRawID) == .orderedSame ||
                 $0.baseBundleIdentifier.caseInsensitiveCompare(chosenRawID) == .orderedSame
             }) {
-                // KHI CHỌN "CÀI ĐÈ LÊN APP":
+                // KHI CHỌN "覆盖安装到应用":
                 // Lấy chính xác Bundle ID đã ký của App bị cài đè gán cho IPA mới (và mở rộng của IPA mới sẽ tự nối theo ID này)
                 context.appendTeamID = false
                 context.customBundleIdentifier = matchedOverwrite.fullBundleIdentifier
@@ -293,8 +293,8 @@ final class UserCustomizationOperation: BasePipelineOperation<InstallAppOperatio
             }
 
             // Hậu kiểm:
-            // - Nếu chọn "Cài đè lên App" (hoặc gõ đúng ID của App đang sống): Gán context.installedApp = App đó để ghi đè và dùng lại ID cho cả IPA mới + phần mở rộng.
-            // - Nếu chọn "Dùng lại ID cũ" đang rảnh hoặc ID mới: context.installedApp = nil (cài thành App mới độc lập).
+            // - Nếu chọn "覆盖安装到应用" (hoặc gõ đúng ID của App đang sống): Gán context.installedApp = App đó để ghi đè và dùng lại ID cho cả IPA mới + phần mở rộng.
+            // - Nếu chọn "复用旧 ID" đang rảnh hoặc ID mới: context.installedApp = nil (cài thành App mới độc lập).
             syncInstalledAppWithFinalChosenBundleID(teamID: teamID, installedSnap: installedSnap)
         }
 
@@ -464,7 +464,7 @@ final class UserCustomizationOperation: BasePipelineOperation<InstallAppOperatio
 
     /// Kiểm tra ID cuối cùng sau khi người dùng đã chọn trên bảng hỏi.
     /// Đảm bảo nếu chọn ID rảnh thì cài mới độc lập (`installedApp = nil`),
-    /// còn nếu chọn "Cài đè lên App" (hoặc chọn trùng ID với một app đang sống) thì gán đúng vào slot `installedApp` đó.
+    /// còn nếu chọn "覆盖安装到应用" (hoặc chọn trùng ID với một app đang sống) thì gán đúng vào slot `installedApp` đó.
     private func syncInstalledAppWithFinalChosenBundleID(teamID: String, installedSnap: InstalledAppSnapshot) {
         let baseChosen = (context.customBundleIdentifier ?? context.targetBundleIdentifier)
             .trimmingCharacters(in: .whitespacesAndNewlines)
@@ -488,7 +488,7 @@ final class UserCustomizationOperation: BasePipelineOperation<InstallAppOperatio
     }
 
     private struct InstalledAppSnapshot {
-        /// Toàn bộ ID (cả base lẫn có đuôi TeamID) của các App đang sống + SideStore + LC+SS -> dùng để trừ cả ID chính lẫn ID mở rộng khỏi "Dùng lại ID cũ"
+        /// Toàn bộ ID (cả base lẫn có đuôi TeamID) của các App đang sống + SideStore + LC+SS -> dùng để trừ cả ID chính lẫn ID mở rộng khỏi "复用旧 ID"
         let activeAndProtectedIDsLowercased: Set<String>
         /// Danh sách các App đang sống thực sự có thể cài đè (đã trừ SideStore, LC+SS và các app đã xóa/không active)
         let overwritableCandidates: [OverwritableAppCandidate]
@@ -608,7 +608,7 @@ final class UserCustomizationOperation: BasePipelineOperation<InstallAppOperatio
                 let appName = app.name.trimmingCharacters(in: .whitespacesAndNewlines)
                 let nameKey = Self.normalizeAppName(appName)
 
-                // Đưa ID chính + các ID mở rộng (.appex) của App đang sống vào danh sách loại trừ khỏi "Dùng lại ID cũ"
+                // Đưa ID chính + các ID mở rộng (.appex) của App đang sống vào danh sách loại trừ khỏi "复用旧 ID"
                 for idVariant in [rawID, resignedID, customID] where !idVariant.isEmpty {
                     insertAllForms(idVariant)
                 }
@@ -647,7 +647,7 @@ final class UserCustomizationOperation: BasePipelineOperation<InstallAppOperatio
                     }
                 }
 
-                // Tạo ứng viên cho mục "Cài đè lên App"
+                // Tạo ứng viên cho mục "覆盖安装到应用"
                 let effectiveIDSource = !customID.isEmpty ? customID : (!resignedID.isEmpty ? resignedID : rawID)
                 if !effectiveIDSource.isEmpty {
                     let cleanBase = Self.stripTrailingTeamID(from: effectiveIDSource, teamID: teamID)
